@@ -1,6 +1,6 @@
 ---
-name: commit
-description: Commit staged or unstaged changes with an AI-generated commit message that matches the repository's existing commit style. Use when the user asks to 'commit', 'commit changes', 'create a commit', 'save my work', or 'check in code'.
+name: commit-free-form
+description: Commit staged or unstaged changes using the standard free-form Git commit style, adding a useful explanatory body when appropriate and AI attribution only when explicitly requested. Use when the user asks to 'commit', 'commit changes', 'create a commit', 'save my work', or 'check in code'.
 ---
 <!-- based https://github.com/microsoft/vscode/blob/main/src/vs/sessions/skills/commit/SKILL.md -->
 
@@ -15,24 +15,23 @@ Help the user commit code changes with a well-crafted commit message derived fro
 - **Never skip pre-commit hooks** (do not use `--no-verify`).
 - **Never skip signing commits** (do not use `--no-gpg-sign`).
 - **Never revert, reset, or discard user changes** unless the user explicitly asked for that.
+- Do not add `Co-authored-by` trailers or other AI attribution unless the user explicitly asks for it.
 - Check for obvious secrets or generated artifacts that should not be committed. If something looks risky - ask the user.
 - When in doubt about staging, convention, or message content — ask the user.
 
 ## Workflow
 
-### 1. Discover the repository's commit convention
+### 1. Use the standard free-form Git commit style
 
-Run the following to sample recent commits and the user's own commits:
+Git does not enforce one universal commit message format. Unless the user or repository explicitly requires a structured convention such as Conventional Commits, use the widely followed free-form style:
 
-```
-# Recent repo commits (for overall style)
-git log --oneline -20
+- Write a concise subject in the imperative mood (for example, `Add commit workflow skill`).
+- Keep the subject to about 50 characters when practical.
+- Separate the subject from the body with a blank line.
+- Add a body when it provides useful context: explain the motivation, reasoning, or impact rather than repeating the diff. Wrap body paragraphs at about 72 characters.
+- Do not add a body just to make a small change sound more substantial.
 
-# User's recent commits (for personal style)
-git log --oneline --author="$(git config user.name)" -10
-```
-
-Analyse the output to determine the commit message convention used in the repository (e.g. Conventional Commits, Gitmoji, ticket-prefixed, free-form). All generated messages **must** follow the detected convention.
+Reference: [Pro Git — Commit Guidelines](https://git-scm.com/book/en/v2/Distributed-Git-Contributing#_commit_guidelines).
 
 ### 2. Check repository status
 
@@ -53,10 +52,10 @@ git diff --cached --stat
 git diff --cached
 ```
 
-Using the diff and the commit convention detected in step 1, draft a commit message with:
+Using the diff and the free-form Git style from step 1, draft a commit message with:
 
-- A **subject line** (≤ 72 characters) that summarises the change, following the repository's convention.
-- An optional **body** that explains *why* the change was made, only when the diff is non-trivial.
+- A concise **subject line** (about 50 characters when practical) that summarises the change in the imperative mood.
+- A **body** when it adds useful context, especially the motivation or impact; keep it proportional to the change.
 - Reference issue/ticket numbers when they appear in branch names or related context.
 - Focus on the intent of the change, not a file-by-file inventory.
 
