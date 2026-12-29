@@ -1,23 +1,23 @@
 # ai-boilerplate
 
-## Global in VS Code-Profilen verwenden
+## Use globally across VS Code profiles
 
-VS Code erkennt persönliche Copilot-Skills unter `~/.copilot/skills/`. Der
-Ordner liegt außerhalb der einzelnen VS-Code-Profile; dort installierte Skills
-sind daher in allen Profilen und Workspaces verfügbar.
+VS Code detects personal Copilot skills under `~/.copilot/skills/`. This
+directory is outside the individual VS Code profiles, so skills installed
+there are available across all profiles and workspaces.
 
-Vom Repository-Stamm aus installieren oder nach Änderungen aktualisieren:
+Install from the repository root or update after making changes:
 
 ```sh
 just install-skill
 ```
 
-In VS Code danach einen neuen Chat starten und einen Skill aufrufen:
+Then start a new chat in VS Code and invoke a skill:
 
-- `/commit-free-form` erstellt einen Commit mit einer passenden Nachricht.
-- `/prepare-release` schlägt anhand der Änderungen eine SemVer-Version vor,
-  aktualisiert die relevanten Versionsdateien und pflegt das Changelog. Der
-  Skill erstellt ohne ausdrücklichen Auftrag weder Commit noch Tag oder Release.
+- `/commit-free-form` creates a commit with a suitable message.
+- `/prepare-release` proposes a SemVer version based on the changes,
+  updates the relevant version files, and maintains the changelog. Unless
+  explicitly requested, the skill does not create a commit, tag, or release.
 
-Weitere Informationen:
+For more information:
 [Agent Skills in VS Code](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#_skill-locations).
